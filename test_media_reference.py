@@ -62,6 +62,9 @@ class SongFormTests(unittest.TestCase):
 class MakeSongTests(unittest.TestCase):
 
     def setUp(self):
+        tags = patch('upload_metadata.ensure_ai_tags')
+        tags.start()
+        self.addCleanup(tags.stop)
         self.requested = {}
 
         def written(day, identity, seconds, history, draft_path=None, verse_count=None):
@@ -156,5 +159,5 @@ class ExistingPackagingTests(unittest.TestCase):
             fixture.doCleanups()
         metadata = short_metadata(song, 0, 40)
         for key in ('title', 'description', 'tags'):
-            self.assertEqual(metadata[key], fixed_metadata('shorts')[key])
+            self.assertEqual(metadata[key], fixed_metadata('shorts', song)[key])
         self.assertNotIn('packaging', song)

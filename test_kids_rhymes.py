@@ -12,6 +12,12 @@ from song_images import image_plan, generate_song_images
 
 class KidsTests(unittest.TestCase):
     def setUp(self):
+        def fixture_tags(song):
+            song['tags'] = ['garden dance', 'baby animals', 'kids songs', 'colors song', 'nursery rhymes']
+            song['tag_generation'] = {'backend':'local-qwen-cpu'}
+        tags = patch('upload_metadata.ensure_ai_tags', side_effect=fixture_tags)
+        tags.start()
+        self.addCleanup(tags.stop)
         def written(day,identity,seconds,history,draft_path=None,verse_count=None):
             return dict(writer_version='qwen-kids-original-v1',outline=dict(title='Duck and Bunny Find a Rainbow',
                 characters='A lavender baby elephant and a tiny teal turtle.',

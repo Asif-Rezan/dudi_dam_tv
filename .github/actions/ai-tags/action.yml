@@ -1,0 +1,29 @@
+name: Repair missing or invalid AI tags
+description: Validate cached tags and load Qwen only when regeneration is needed
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      run: |
+        if python repair_video_tags.py --run-id "$SONG_RUN_ID" --check; then
+          echo "repair=false" >> "$GITHUB_OUTPUT"
+        else
+          echo "repair=true" >> "$GITHUB_OUTPUT"
+        fi
+    - name: Install pinned Qwen CPU runtime when tags need repair
+      if: steps.check.outputs.repair == 'true'
+      shell: bash
+      run: python install_lyrics_dependencies.py
+    - uses: ./.github/actions/model-cache
+      if: steps.check.outputs.repair == 'true'
+      with:
+        family: lyrics
+    - name: Regenerate and save tags before upload
+      if: steps.check.outputs.repair == 'true'
+      shell: bash
+      env:
+        HF_HUB_DISABLE_XET: '1'
+        HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+        OMP_NUM_THREADS: '4'
+      run: python repair_video_tags.py --run-id "$SONG_RUN_ID"

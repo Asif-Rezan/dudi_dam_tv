@@ -1,0 +1,208 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-11-29",
+  "originals": 5,
+  "additions": 20,
+  "items": [
+    {
+      "index": 0,
+      "file": "dance-stage-clap.png",
+      "reference": "kids-dance-reference.png",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Four cheerful chubby babies wearing bright blue, red, yellow and green party rompers, doing tiny clapping poses on the same colorful disco-light dance floor; two middle babies equally prominent, two ducklings near the sides. Keep the reference lighting and realistic baby faces.",
+      "generation_id": "exec-dd8e6506-ed40-4240-9925-0fbf10a66ab0.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "50f818cf331319c98372a9b21b688caf74ba674c11c0337d6e9d75e37b98af5b"
+    },
+    {
+      "index": 1,
+      "file": "dance-stage-wave.png",
+      "reference": "kids-dance-reference.png",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Five laughing chubby babies in colorful star-patterned rompers with varied raised-hand dance poses, arranged as three in front and two behind. Same glittering dance-floor and multicolored lights, small fluffy ducklings near the front. Maintain the reference's glossy realistic baby appearance.",
+      "generation_id": "exec-8124ae49-8b36-49e7-abea-abeb21424c51.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "509cddf1fdcf422214114f866f8d1f837a86873f47c11084b92fb19a9d060561"
+    },
+    {
+      "index": 2,
+      "file": "dance-stage-bounce.png",
+      "reference": "kids-dance-reference.png",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Three chubby babies in orange, turquoise and purple festive rompers bouncing in place, medium-wide camera slightly from the left. Same vibrant disco lights and reflective dance floor, two fluffy chicks. Baby faces and skin remain realistic, no giant cartoon eyes.",
+      "generation_id": "exec-23bf67fc-e32e-4203-96f3-35321358c595.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "c1025566a0bf1d0176f74616f4dcd444a2a38daaa7a894ba8c1f5e9cf482c24e"
+    },
+    {
+      "index": 3,
+      "file": "dance-stage-circle.png",
+      "reference": "kids-dance-reference.png",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Six cheerful babies in bright modest party rompers forming a shallow curved dance line, varied cute claps and little arm waves, a little space between faces. Keep the same rainbow disco illumination, reflective floor, realistic cute chubby baby skin and expressions.",
+      "generation_id": "exec-3e0e362e-6993-48c2-b4a0-29ddd7620ab9.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "f22ab3b88f71c8085051d841c5248c7186da7d9d96134f904c0c6a3d024d3b6f"
+    },
+    {
+      "index": 4,
+      "file": "rose-dress-trio.png",
+      "reference": "rose-garden.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Three realistic chubby baby girls wearing elaborate deep red rose dresses with rose hairbands; one claps, one has hands gently at cheeks, one waves, all smiling. Keep the same rose-arch garden, white fence and warm string lights, full-body balanced arrangement without an oversized central figure.",
+      "generation_id": "exec-0705fc31-0c7f-4075-93fc-1e4886b2936e.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "5853121ec7997a2661584ef56821fa05bc8d0c25f91c34fa56c3f1019bfbac20"
+    },
+    {
+      "index": 5,
+      "file": "rose-dress-parade.png",
+      "reference": "rose-garden.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Four realistic chubby baby girls in TEAL and SKY-BLUE rose-embroidered party dresses with matching little headbands, two clapping and two tiny side-step poses, staggered in two pairs. Preserve the original rose garden, white fence, warm string lights, detailed floral fabric and realistic infant face rendering. No red dresses in this variant.",
+      "generation_id": "exec-61dc3feb-d08c-4fa8-98e7-55296728216f.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "5a095d81654bc7eea3704964e78efe51af5ebceb90182e94a6cb25efb195d59a"
+    },
+    {
+      "index": 6,
+      "file": "rose-dress-duet.png",
+      "reference": "rose-garden.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Three realistic laughing chubby baby girls in IVORY and GOLDEN-PEACH rose party dresses, framed a little closer at baby eye height. One waves, one has hands gently at cheeks, one clasps hands. Rose hair accessories. Same white-fence rose garden and warm bokeh lights, realistic infant features. No crimson dresses or central oversized child.",
+      "generation_id": "exec-4da4eafc-64ee-45d8-a41d-478c2a59a4b1.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "195ffff221667a0f16398c0fcf674e16f96cf2afa7fe6aabf8f300be8661f104"
+    },
+    {
+      "index": 7,
+      "file": "rose-dress-curved-line.png",
+      "reference": "rose-garden.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Five realistic baby girls in LAVENDER and DEEP PURPLE rose-applique party dresses, arranged in a shallow curved line, front pair clapping toward each other and friends waving behind. Preserve the original rose garden arch, warm sunlight, realistic infant faces and rich detailed fabric, no red outfit palette.",
+      "generation_id": "exec-8632cdb9-5b83-44c9-bd64-3e3845c6ee67.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "4165bdae6826da3f1ee6e39c4177c03d74d694ebc84b649ed3f88fc1dfb51c53"
+    },
+    {
+      "index": 8,
+      "file": "flower-dress-pastels.png",
+      "reference": "flower-dance.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Four realistic chubby baby girls in lilac, mint, peach and sky-blue flower dresses, two front girls with tiny stepping poses and two friends behind clapping. Same sunny flower garden, butterflies and storybook cottage; preserve realistic baby faces, skin and elaborate fluffy floral dress material.",
+      "generation_id": "exec-3a4c1672-a0e5-47cc-b265-35a2e3a4ffe8.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "76ad5b560e609fe0cee042427c45e2ac251faf28770e06426dd98e8b8a8fa22c"
+    },
+    {
+      "index": 9,
+      "file": "flower-dress-duet.png",
+      "reference": "flower-dance.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Three realistic joyful baby girls in soft WHITE, GOLDEN YELLOW and CORAL flower dresses, one little wave, one clap, one cute hands-on-cheeks smile, a small teddy basket at edge. Same bright flowery garden with daisies and butterflies; closer full-body framing, natural baby eyes and proportions. Not a five-child centered arrangement.",
+      "generation_id": "exec-28c05b25-ba1d-4908-86eb-3431c256199f.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "0e8244afffae209f022b21791baa88faccfe0f6a3260796e5f852607aaa14b1a"
+    },
+    {
+      "index": 10,
+      "file": "flower-dress-diagonal.png",
+      "reference": "flower-dance.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Five realistic happy baby girls wearing TURQUOISE, NAVY-BLUE and WHITE hydrangea-flower dresses with little matching crowns, arranged in a gentle diagonal dance line, varied little arm waves and side steps. Original vibrant cottage garden, lighting, realistic infant faces and layered fabric. No pink/lavender dress palette.",
+      "generation_id": "exec-96518f1d-9870-4238-98a5-7c5a92eb4df6.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "abd8dcf206d36c3306fb2225e61c1e9bbd8f345e8753b3647d3726132a3c4543"
+    },
+    {
+      "index": 11,
+      "file": "flower-dress-friends.png",
+      "reference": "flower-dance.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Four realistic chubby babies in ORANGE, MAGENTA and LIME-GREEN flower-applique party dresses, little clapping and raised-hand smiles, arranged as two equally prominent front babies and two smaller behind. Same sunlit butterfly flower garden; realistic infant skin and glossy fabric finish. Different flower dress shapes and gestures for each baby.",
+      "generation_id": "exec-ee96da8b-38fd-4c8d-b4a6-ee7fd25b42cf.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "22898c5e555e21eed5f245f1a4a05ea2d43b4761791fe366c9c9899acfc19a1c"
+    },
+    {
+      "index": 12,
+      "file": "fruit-party-four.png",
+      "reference": "rainbow-party.jpg",
+      "prompt": "Create ONE new landscape 16:9 thumbnail reference as a CLOSE SIBLING of the attached rainbow-party reference. Preserve its exact visual family: very young chubby baby faces, realistic baby skin and hair, joyful laughing expressions, lavish bright colorful fruit-themed party dresses, saturated pastel rainbow party background, glossy magical nursery-video look. Do not convert the babies into older children or giant-eyed cartoon characters. Keep the babies fully clothed and the cheerful candy/fruit dance-party theme. This must be a modest variation, not a different genre. Change the arrangement to FOUR babies in a shallow curved line with the two middle babies equally prominent, rather than one oversized central baby. One baby wears a peach-themed dress, one wears a blueberry-blue dress, one strawberry pink, one lime-green. Mix clapping and little raised-hand dance gestures, natural anatomically plausible baby hands. Keep colorful party bunting and soft rainbow glow in the background. Keep full faces and feet comfortably in frame. Do NOT use the flower-garden cottage from other references. No text, logo, watermark, borders or collage. Exactly one complete image.",
+      "generation_id": "exec-82b2fe8d-055f-4091-9dd6-51200514ebec.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "c860b56dc433402756c7425c9f663b86849abe47213909e2243fb485b04cdf35"
+    },
+    {
+      "index": 13,
+      "file": "fruit-party-berry-trio.png",
+      "reference": "rainbow-party.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Three realistic chubby baby girls in strawberry-red, blueberry-blue and raspberry-pink fruit dresses with matching little hair accessories, laughing and clapping with varied poses. Preserve the reference's rainbow candy-party backdrop and glamorous bright light, realistic baby faces, full-body composition.",
+      "generation_id": "exec-978771f0-84c4-4eb4-b230-a399b173f123.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "1630d6f61ea62be23069f62e9552b01aba779bad27d26d4eb15d1bce78458a30"
+    },
+    {
+      "index": 14,
+      "file": "fruit-party-citrus.png",
+      "reference": "rainbow-party.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Five realistic laughing chubby baby girls in orange, lemon, lime, peach and pink fruit-themed dresses, arranged as a relaxed diagonal group with small dance steps. Same soft rainbow party backdrop, colorful lanterns and sparkling floor; maintain the original realistic baby features and fabric texture.",
+      "generation_id": "exec-f565399b-2a7c-4da6-8f53-b8b1f2bc0152.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "a94dd50f3a735740963c84f9b4aab2b96f7051c1cfba465a64c76a628e5ecc06"
+    },
+    {
+      "index": 15,
+      "file": "fruit-party-rainbow-pair.png",
+      "reference": "rainbow-party.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Two realistic joyful baby girls in elaborate strawberry-pink and multicolored fruit party dresses prominent in front, two smaller friends behind, hands in different playful dance gestures. Preserve the reference bright pastel rainbow party, sparkles, cute realistic chubby infant faces and full-body styling.",
+      "generation_id": "exec-2845b498-cbf1-4a24-ae9f-499b40f5e96a.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "9e7febc168374913cedcce0b304b0a33a617d353e67bfca4da69cebd5b1a6a42"
+    },
+    {
+      "index": 16,
+      "file": "costume-woodland-friends.png",
+      "reference": "animal-costumes.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Four cute chubby babies in plush fox, bunny, bear and panda full-body onesie costumes, little raised-arm steps, balanced side-by-side arrangement. Preserve exactly the reference's soft glossy baby illustration style, huge cheerful expressions, colorful playground garden, balloons and butterflies.",
+      "generation_id": "exec-aa0d0d19-af09-40fe-8629-196f0d289ec0.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "83ce2550e9589917482646dc7e5e66fdf4f0756f5d1db88e758c1c869b581dc0"
+    },
+    {
+      "index": 17,
+      "file": "costume-duck-and-bunny.png",
+      "reference": "animal-costumes.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Three cute chubby babies wearing plush yellow duck, cream bunny and lavender kitten full-body costumes, clapping and waving, balanced full-body arrangement. Same charming glossy baby style and bright playground garden, balloons and butterflies of the reference; no train, space or unrelated scene.",
+      "generation_id": "exec-15ab5bfa-20a3-4bda-9089-ca44d42fb21a.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "4e9653f9a703e4ce7d0091c9f3d4c3af61452372d8c6737d0ada9f7e33595174"
+    },
+    {
+      "index": 18,
+      "file": "costume-five-friends.png",
+      "reference": "animal-costumes.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Five cute chubby babies in plush panda, lion, koala, bunny and tiger full-body costumes, arranged with three in front and two behind, different tiny dancing gestures. Preserve the reference's soft colorful glossy baby style, playful garden, rainbow balloons and butterfly details.",
+      "generation_id": "exec-5c2e8bd9-a065-43ee-b1c6-64ed6b7d3875.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "fd2bd7c9265d4d146206f517388d80bdb6fb0004e188d6b69b7665cb25c9a40a"
+    },
+    {
+      "index": 19,
+      "file": "costume-teddy-pair.png",
+      "reference": "animal-costumes.jpg",
+      "prompt": "Generate exactly ONE original landscape 16:9 thumbnail that is a CLOSE SIBLING of the supplied reference, not a radically new concept. Match THIS reference's baby age, face rendering, image medium, lighting, overall atmosphere and theme. Do not copy another reference or change to an unrelated genre. No enlarged cartoon eyes or older children when the reference has realistic infants. Keep all babies fully clothed, cute, joyful and wholesome, plausible hands and feet. Change only the following specified arrangement, gestures and outfit details. Complete heads and feet with safe margins. No text, logos, watermark, borders, panels, collage or UI. Variation: Two cute chubby babies in plush teddy-bear and bunny full-body onesies in front and one smaller panda-costume baby behind, laughing with arms raised. Same glossy rounded baby style, bright safe playground garden, warm green-yellow-pink palette and balloons of the original reference.",
+      "generation_id": "exec-1e2210ba-fb6a-43a0-85da-52c60719884f.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "5bb8fbfadfd219082a2a5360d6bcb6592c3ded65c18143ebd455a7df0015c906"
+    }
+  ]
+}

@@ -161,7 +161,7 @@ def publish(client, root, song, state, save, upload_thumbnail=True, metadata_kin
         from upload_settings import load_settings, upload_body
         settings = load_settings()
         from upload_metadata import fixed_metadata
-        metadata = fixed_metadata(metadata_kind)
+        metadata = fixed_metadata(metadata_kind, song)
         # Previous AI/story-based upload metadata (restore both lines to revert):
         # state['upload_description'] = upload_description(song)
         # state['upload_body'] = upload_body(song, state['upload_description'], metadata_tags(song), settings)
@@ -246,7 +246,18 @@ def run(run_id, defer_drive_cleanup=False):
             raise DuplicateSongError()
         state.update(song=song, hash=digest)
         save()
-    song = validate_song(state['song'])
+    song = state['song']
+    # Preflight may have repaired artifact tags after an older Drive checkpoint.
+    if (root/'song.json').exists():
+        repaired = json.loads((root/'song.json').read_text())
+        if all(repaired.get(k) == song.get(k) for k in ('title', 'story_summary', 'lyrics')):
+            from upload_metadata import song_tags
+            try:
+                song['tags'] = song_tags(repaired)
+                song['tag_generation'] = repaired['tag_generation']
+            except ValueError:
+                pass
+    song = validate_song(song)
     (root/'song.json').write_text(json.dumps(song, ensure_ascii=False, indent=2))
     if not (root/'song.wav').exists():
         fid = store.find(f'runs/{run_id}/song.wav')

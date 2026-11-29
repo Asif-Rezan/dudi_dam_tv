@@ -115,7 +115,7 @@ def short_metadata(song, start, seconds):
     #         tags=list(dict.fromkeys(song.get('tags', []) + ['Shorts', 'kids rhymes'])),
     #         source_title=song['title'], clip_start=start, clip_seconds=seconds)
     from upload_metadata import fixed_metadata
-    return dict(fixed_metadata('shorts'), source_title=song['title'],
+    return dict(fixed_metadata('shorts', song), tag_generation=song.get('tag_generation'), source_title=song['title'],
                 clip_start=start, clip_seconds=seconds)
 
 

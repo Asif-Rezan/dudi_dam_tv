@@ -13,15 +13,6 @@ on:
         type: choice
         options:
           - female
-      upload_mode:
-        description: Default schedule is first 6AM New York slot at least 72h after upload
-        type: choice
-        default: scheduled
-        options: [public, scheduled]
-      publish_at:
-        description: Leave empty for automatic 72h wait then 6AM New York; optional ISO override
-        required: false
-        type: string
       video_language:
         description: Metadata language (BCP-47)
         type: string
@@ -470,8 +461,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      UPLOAD_MODE: ${{ inputs.upload_mode || 'scheduled' }}
-      PUBLISH_AT: ${{ inputs.publish_at }}
+      UPLOAD_MODE: public
       VIDEO_LANGUAGE: ${{ inputs.video_language || 'en' }}
       AUDIO_LANGUAGE: ${{ inputs.audio_language || 'en' }}
       VIDEO_CATEGORY_ID: ${{ inputs.category_id || '10' }}
@@ -501,6 +491,8 @@ jobs:
           pattern: generated-artwork-${{ github.run_id }}-*
           merge-multiple: true
           path: output/
+      - name: Validate or regenerate AI upload tags
+        uses: ./.github/actions/ai-tags
       - name: Validate publication settings before rendering
         run: python -c 'from upload_settings import load_settings; load_settings()'
       - name: Render video on GitHub CPU
@@ -531,7 +523,6 @@ jobs:
       prepared_music: true
       source_run: ${{ format('{0}', github.run_id) }}
       run_id: ${{ needs.lyrics.outputs.run_id }}
-      upload_mode: ${{ inputs.upload_mode || 'scheduled' }}
     secrets: inherit
   cleanup:
     name: Clean published media from Drive

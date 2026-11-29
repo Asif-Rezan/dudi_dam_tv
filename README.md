@@ -1,3 +1,35 @@
+# Immediate publication and AI tags — 2026-11-29
+
+New long videos and Shorts upload publicly without the former 72-hour delay.
+Generation's daily cron remains unchanged; public visibility has no publication
+schedule input. Public visibility still depends on YouTube processing/restrictions.
+Existing upload checkpoints retain their recorded visibility and video IDs.
+
+The existing local Qwen model now generates 8–12 relevant search tags from each
+song's actual title, summary and lyrics during the lyrics stage. Tags are saved
+in `song.json` with model provenance and a content hash; retries reuse them.
+Long uploads and Shorts use those saved tags. Case-insensitive duplicates are
+removed and tag lengths / aggregate character budgets are validated before any
+upload. Upload readback and repair still verify tags on the same video ID.
+Title and description continue using the existing owner-supplied template.
+
+Empty, malformed, over-budget or duplicate-only model tag lists trigger up to
+four fresh generation attempts, using different seeds and repair instructions.
+Invalid cached tags are regenerated even when the saved content hash matches.
+Before rendering/upload, long-video, Shorts and long-video recovery jobs validate
+saved tags. Only when repair is needed, a conditional step installs the pinned
+Qwen CPU runtime, restores its model cache, regenerates and atomically saves the
+song's tags, then continues publication. Valid cached tags skip model setup.
+After four unsuccessful content attempts, the run reports an actionable error;
+resuming the same run retries without creating a second video. Runtime/download
+failures are surfaced rather than silently uploading unrelated fallback tags.
+Previously uploaded videos are not bulk-modified by this code change.
+
+Validation uses mocked model/API responses; no live video was published for tests.
+Rollback: restore the preceding commit `d42058c66177f2a30bd5d4987f2ab0f656991ee8`.
+
+---
+
 # Model-download/cache recovery — 2026-11-09
 
 - Failed run: `42571467173`; seven landscape animation jobs failed. Inspected
@@ -193,7 +225,7 @@ For an already uploaded Short whose schedule/verification failed, run **Recover 
 New generations use the same generation pipeline upgrades as
 `Asif-Rezan/youtube-motivation-automation` at `73533e7`:
 
-- Five bundled thumbnail references are selected with equal probability using a
+- Twenty-five bundled thumbnail references are selected with equal probability using a
   stable generation seed. A retry or another shard reuses the same reference.
   Consecutive generations may select the same picture. Strength defaults to
   `0.50`; `THUMBNAIL_REFERENCE_IMAGE` remains an explicit single-file override.
@@ -266,3 +298,20 @@ Validation includes real FFmpeg reproduction of the near-threshold pause expandi
 ### 2026-11-10 — generation preflight and package-timeout recovery
 
 Generation `42771787338` failed before writing lyrics because the new FFmpeg integration test ran in a job without FFmpeg. The lyrics job now installs/verifies FFmpeg and ffprobe before running tests; local environments without those tools skip only that integration test. Component checks `42771664261` separately timed out refreshing package indexes. The package installer now tries existing indexes first, then retries bounded Ubuntu-only index refresh/install attempts, avoiding unrelated repository refreshes. Permanent failures still stop clearly. Regression tests exercise cached-index success, recovery from exit 124, bounded permanent failure and already-installed no-op paths without modifying host packages.
+
+
+## Expanded thumbnail references — 2026-11-29
+
+Added 20 new standalone AI-generated reference images, four close variations
+of each of the five existing references (dance stage, rose garden, flower
+garden, rainbow fruit party, and animal costumes). Each family retains its
+source look while varying dress design, palette, dance pose and arrangement.
+The unrelated train/space/playroom drafts are not included in the reference pool.
+
+All final PNGs are in `assets/thumbnail/` and registered in
+`song_images.THUMBNAIL_REFERENCES`: 5 originals + 20 additions = 25 references.
+Selection remains equally weighted and stable for the same generation identity;
+all shards/retries agree. The explicit image override and denoise setting are
+unchanged. Built-in image generation was used. Exact source references, prompts,
+image dimensions and SHA-256 hashes are saved in
+`assets/thumbnail/generated-references.json`.

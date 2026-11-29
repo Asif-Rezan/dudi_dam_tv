@@ -21,6 +21,10 @@ def fixture_song():
         lyric_writer={'version':VERSION},scenes=scenes,lyrics='\n'.join(s['lyric'] for s in scenes))
 
 class PrepareOriginalTests(unittest.TestCase):
+    def setUp(self):
+        tags = patch('upload_metadata.ensure_ai_tags')
+        tags.start()
+        self.addCleanup(tags.stop)
     def test_history_is_checked_and_reserved_before_music_and_images(self):
         with tempfile.TemporaryDirectory() as tmp:
             old=os.getcwd();os.chdir(tmp)

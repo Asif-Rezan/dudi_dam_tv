@@ -23,7 +23,7 @@ jobs:
     env:
       SONG_RUN_ID: ${{ inputs.run_id }}
       SOURCE_RUN: ${{ inputs.source_run }}
-      UPLOAD_MODE: scheduled
+      UPLOAD_MODE: public
       YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
       EXPECTED_CHANNEL_ID: ${{ secrets.EXPECTED_CHANNEL_ID }}
       DRIVE_TOKEN_JSON: ${{ secrets.DRIVE_TOKEN_JSON }}
@@ -81,6 +81,8 @@ jobs:
               raise SystemExit('Recovery artifacts do not match the finished render; refusing regeneration')
           print('Finished video and original sources verified')
           PY
+      - name: Validate or regenerate AI upload tags
+        uses: ./.github/actions/ai-tags
       - name: Resume backup and publication
         if: vars.PUBLISH_ENABLED == 'true'
         run: python -u pipeline.py --run-id "$SONG_RUN_ID" --defer-drive-cleanup

@@ -39,9 +39,21 @@ def prepare(run_id, stage='all', check_history=False, vocal_gender='female'):
         # A rerun of an already published identity must resume, not regenerate it.
         history = [entry for entry in history if entry.get('run') != run_id]
     if (root/'song.json').exists():
-        song = validate_song(json.loads((root/'song.json').read_text()))
+        song = json.loads((root/'song.json').read_text())
+        if stage in ('lyrics', 'all'):
+            # Validate media/lyrics now; tag-specific validation belongs to repair.
+            saved_tags = song.pop('tags', None)
+            song = validate_song(song)
+            if saved_tags is not None:
+                song['tags'] = saved_tags
+        else:
+            song = validate_song(song)
     else:
         song = make_song(dt.datetime.now(ZoneInfo('Asia/Dhaka')).date().isoformat(), history, root/'song-draft.json', generation_id=run_id, vocal_gender_override=vocal_gender)
+        (root/'song.json').write_text(json.dumps(song, ensure_ascii=False, indent=2))
+    if stage in ('lyrics', 'all'):
+        from upload_metadata import ensure_ai_tags
+        ensure_ai_tags(song)
         (root/'song.json').write_text(json.dumps(song, ensure_ascii=False, indent=2))
     if vocal_gender != 'auto' and song.get('vocal_gender') != vocal_gender:
         raise ValueError('Saved song voice differs from the request; use a new run ID')

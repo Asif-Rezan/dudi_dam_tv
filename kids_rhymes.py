@@ -126,8 +126,10 @@ def make_song(day, history, draft_path=None, generation_id=None, vocal_gender_ov
         lyric_writer=dict(backend='local-qwen-cpu',version=written['writer_version'],novelty_checked=True),
         vocal_gender='female',song_date=day,scenes=scenes,bpm=130,
         audio_mastering='continuous-kids-mix-v4',
-        tags=['Dudi Dam TV','kids rhymes','nursery rhymes','kids dance song',chorus[0][:40]])
+        tags=[])
     validate_storyboard(song)
+    from upload_metadata import ensure_ai_tags
+    ensure_ai_tags(song)
     return song
 
 
