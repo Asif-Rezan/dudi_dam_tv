@@ -189,24 +189,37 @@ def normalized_tags(tags):
     return {' '.join(tag.split()).casefold() for tag in tags}
 
 
-def ensure_uploaded_tags(client, video, state, save):
-    """Repair metadata on the existing ID, never upload a second video."""
+def ensure_uploaded_tags(client, video, state, save, *, deadline=None):
+    """Repair the same ID and allow eventual readback without repeated writes.
+
+    The caller owns a monotonic deadline. Persisted write counts cap quota use
+    across recovery runs; stale reads must not exhaust that budget in a tight loop.
+    """
     wanted = state['upload_body']['snippet']
     actual = video.get('snippet', {}).get('tags', [])
-    if normalized_tags(actual) == normalized_tags(wanted['tags']):
-        return False
     if video.get('id') != state['video_id']:
         raise RuntimeError('Uploaded video unavailable')
+    if normalized_tags(actual) == normalized_tags(wanted['tags']):
+        return False
+    if deadline is not None and time.monotonic() >= deadline:
+        raise TimeoutError('YouTube tags readback pending; resume the existing video ID')
     # Tags are public metadata; log these alone, never API bodies or credentials.
     print(json.dumps({'check':'reconcile uploaded tags',
         'expected_tags':wanted['tags'], 'actual_tags':actual}), flush=True)
     attempts = state.get('tag_repair_attempts', 0)
-    if attempts >= 2:
-        raise RuntimeError('Uploaded tags mismatch')
-    state['tag_repair_attempts'] = attempts + 1
-    save()
-    client.videos().update(part='snippet',body={'id':state['video_id'],
-        'snippet':wanted}).execute(num_retries=5)
+    now = dt.datetime.now(dt.timezone.utc)
+    last = state.get('tag_repair_last_at')
+    age = (now - dt.datetime.fromisoformat(last)).total_seconds() if last else None
+    if attempts < 2 and (age is None or age >= 60):
+        state['tag_repair_attempts'] = attempts + 1
+        state['tag_repair_last_at'] = now.isoformat()
+        save()  # Reserve the write before the API call, including lost responses.
+        client.videos().update(part='snippet',body={'id':state['video_id'],
+            'snippet':wanted}).execute(num_retries=5)
+    # Both successful writes and already-exhausted checkpoints need readback
+    # time. Never accept missing tags merely because an update was acknowledged.
+    remaining = max(0, deadline - time.monotonic()) if deadline is not None else 20
+    time.sleep(min(20, remaining))
     return True
 
 

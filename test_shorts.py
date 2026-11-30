@@ -120,12 +120,52 @@ class ShortsTests(unittest.TestCase):
         self.assertFalse(ensure_uploaded_tags(client,video,state,save))
         client.videos.assert_not_called()
         video['snippet']['tags'] = []
-        self.assertTrue(ensure_uploaded_tags(client,video,state,save))
-        self.assertEqual(client.videos.return_value.update.call_args.kwargs['body']['id'],'existing')
-        self.assertTrue(ensure_uploaded_tags(client,video,state,save))
-        with self.assertRaisesRegex(RuntimeError, 'tags mismatch'):
-            ensure_uploaded_tags(client,video,state,save)
+        with patch('upload_settings.time.sleep') as sleep:
+            self.assertTrue(ensure_uploaded_tags(client,video,state,save))
+            self.assertEqual(client.videos.return_value.update.call_args.kwargs['body']['id'],'existing')
+            self.assertTrue(ensure_uploaded_tags(client,video,state,save))
+            self.assertEqual(client.videos.return_value.update.call_count,1)
+            state.pop('tag_repair_last_at')  # Simulate the next eligible write.
+            self.assertTrue(ensure_uploaded_tags(client,video,state,save))
+            self.assertTrue(ensure_uploaded_tags(client,video,state,save))
+            self.assertEqual(sleep.call_count,4)
         self.assertEqual(client.videos.return_value.update.call_count,2)
+
+    def test_delayed_tag_readback_recovers_exhausted_checkpoint_without_upload(self):
+        import copy
+        from pipeline import publish
+        from upload_settings import upload_body, load_settings
+        body = upload_body({'title':'A rhyme'}, 'Description', ['kids rhyme'],
+                           dict(load_settings(), mode='public', publish_at=None))
+        video = {'id':'existing', 'snippet':dict(body['snippet'],channelId='channel'),
+                 'status':dict(body['status'],uploadStatus='processed'),
+                 'contentDetails':{'definition':'hd'},
+                 'processingDetails':{'processingStatus':'succeeded'},
+                 'paidProductPlacementDetails':body['paidProductPlacementDetails']}
+        stale = copy.deepcopy(video)
+        stale['snippet'].pop('tags')
+        client, save = Mock(), Mock()
+        client.videos.return_value.list.return_value.execute.side_effect = [
+            {'items':[stale]}, {'items':[stale]}, {'items':[stale]}, {'items':[video]}]
+        state = {'video_id':'existing','upload_settings':{'mode':'public'},
+                 'upload_body':body,'tag_repair_attempts':2}
+        with patch('pipeline.required',return_value='channel'), patch('upload_settings.time.sleep') as sleep:
+            publish(client,Path('/unused'),{},state,save,upload_thumbnail=False)
+        self.assertEqual(state['phase'],'published')
+        self.assertEqual(sleep.call_count,3)
+        client.videos.return_value.insert.assert_not_called()
+        client.videos.return_value.update.assert_not_called()
+
+    def test_missing_tags_timeout_remains_unverified(self):
+        from upload_settings import ensure_uploaded_tags
+        client, save = Mock(), Mock()
+        state={'video_id':'existing','tag_repair_attempts':2,
+               'upload_body':{'snippet':{'tags':['kids rhyme']}}}
+        with patch('upload_settings.time.monotonic',return_value=601):
+            with self.assertRaisesRegex(TimeoutError,'tags readback pending'):
+                ensure_uploaded_tags(client,{'id':'existing','snippet':{}},state,save,deadline=600)
+        self.assertNotIn('phase',state)
+        client.videos.assert_not_called()
 
     def test_landscape_or_missing_illustrations_cannot_fall_back_to_blur(self):
         info = {'format':{'duration':'40'}, 'streams':[{'codec_type':'audio'}]}

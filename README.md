@@ -16,6 +16,13 @@ Title and description continue using the existing owner-supplied template.
 Empty, malformed, over-budget or duplicate-only model tag lists trigger up to
 four fresh generation attempts, using different seeds and repair instructions.
 Invalid cached tags are regenerated even when the saved content hash matches.
+
+YouTube tag verification tolerates delayed metadata readback: the uploader polls
+every 20 seconds for up to 10 minutes, with at least 60 seconds between the two
+allowed tag-repair writes. Write counts and timestamps survive recovery runs.
+Missing tags never count as verified, and an exhausted write budget continues
+readback instead of immediately failing or inserting another video. A persistent
+mismatch ends with a specific pending-tags timeout and preserves the existing ID.
 Before rendering/upload, long-video, Shorts and long-video recovery jobs validate
 saved tags. Only when repair is needed, a conditional step installs the pinned
 Qwen CPU runtime, restores its model cache, regenerates and atomically saves the

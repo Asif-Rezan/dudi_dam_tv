@@ -187,6 +187,7 @@ def publish(client, root, song, state, save, upload_thumbnail=True, metadata_kin
             media_body=MediaFileUpload(str(root/'thumbnail.jpg'))).execute()
         state['thumbnail_uploaded'] = True
         save()
+    tag_deadline = min(deadline, time.monotonic() + 600)
     while time.monotonic() < deadline:
         items = client.videos().list(part='snippet,status,processingDetails,contentDetails,paidProductPlacementDetails',
                                     id=state['video_id']).execute().get('items', [])
@@ -201,7 +202,7 @@ def publish(client, root, song, state, save, upload_thumbnail=True, metadata_kin
             video = client.videos().list(part='snippet,status,processingDetails,contentDetails,paidProductPlacementDetails',
                 id=state['video_id']).execute()['items'][0]
         from upload_settings import ensure_uploaded_tags
-        if ensure_uploaded_tags(client, video, state, save):
+        if ensure_uploaded_tags(client, video, state, save, deadline=tag_deadline):
             continue  # Read back the repaired metadata on the same upload.
         phase = verified_phase(video, state['upload_body'], required('EXPECTED_CHANNEL_ID'),
                                state.get('synthetic_disclosure_receipt'))
