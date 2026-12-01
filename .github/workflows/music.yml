@@ -30,7 +30,7 @@ on:
         required: false
         type: string
   schedule:
-    - cron: '0 21 * * *' # 03:00 Asia/Dhaka (next local day)
+    - cron: '0 17 * * *' # 23:00 Asia/Dhaka (UTC+6)
 env:
   VIDEO_DURATION_SECONDS: '240'
   REFERENCE_AUDIO_PATH: assets/reference/style-reference.mp3
