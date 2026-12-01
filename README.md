@@ -1,3 +1,16 @@
+# Ubuntu package recovery — 2026-12-01
+
+Run 46405039202 stopped before rendering: ffmpeg was absent from cached apt
+indexes, and the forced archive endpoint repeatedly failed with a socket/select
+error. The shared installer now preserves the runner's sources, tries cached
+indexes first, then uses isolated, signed Ubuntu sources with universe enabled
+and two distinct official HTTPS endpoints (archive, then Azure). IPv4 requests,
+closed inherited descriptors, lock/network deadlines and process-group timeout
+cleanup bound recovery to less than the 10-minute workflow step limit. TLS and
+repository signature verification remain enabled. Exhaustion reports a specific
+package-setup error; saved media remains available for recovery. External mirror
+outages can still fail a run; retries do not imply publication succeeded.
+
 # Immediate publication and AI tags — 2026-11-29
 
 New long videos and Shorts upload publicly without the former 72-hour delay.
