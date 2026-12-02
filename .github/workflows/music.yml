@@ -1,5 +1,8 @@
 name: Dudi Dam TV kids rhyme generation
 on:
+  push:
+    branches: [main]
+    paths: [.generation/full-generation-request.json]
   workflow_dispatch:
     inputs:
       run_id:
@@ -30,7 +33,7 @@ on:
         required: false
         type: string
   schedule:
-    - cron: '0 17 * * *' # 23:00 Asia/Dhaka (UTC+6)
+    - cron: '0 18 * * *' # 00:00 Asia/Dhaka (UTC+6)
 env:
   VIDEO_DURATION_SECONDS: '240'
   REFERENCE_AUDIO_PATH: assets/reference/style-reference.mp3
@@ -43,7 +46,6 @@ concurrency:
 jobs:
   models:
     name: Prepare shared pinned model caches
-    if: github.event_name == 'workflow_dispatch' || vars.AUTOMATION_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -65,7 +67,6 @@ jobs:
           family: ${{ matrix.family }}
   lyrics:
     needs: models
-    if: github.event_name == 'workflow_dispatch' || vars.AUTOMATION_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     outputs:
@@ -76,7 +77,7 @@ jobs:
       OMP_NUM_THREADS: '4'
       HF_HUB_DISABLE_XET: '1'
       HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
-      REQUESTED_RUN_ID: ${{ inputs.run_id }}
+      REQUESTED_RUN_ID: ${{ inputs.run_id || (github.event_name == 'push' && format('manual-{0}', github.run_id)) || '' }}
       REQUESTED_VOCAL_GENDER: ${{ inputs.vocal_gender || 'female' }}
     steps:
       - uses: actions/checkout@v4
