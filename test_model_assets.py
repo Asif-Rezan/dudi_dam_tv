@@ -87,7 +87,7 @@ class CacheContractTests(unittest.TestCase):
                 if any('--no-cache-dir' in s.get('run', '') for s in steps):
                     self.assertFalse(any(s.get('with', {}).get('cache') == 'pip' for s in steps))
         workflow = yaml.safe_load(Path('.github/workflows/music.yml').read_text())
-        self.assertEqual(workflow['jobs']['lyrics']['needs'], 'models')
+        self.assertEqual(workflow['jobs']['lyrics']['needs'], ['daily-slot','models'])
         self.assertEqual(workflow['jobs']['models']['strategy']['matrix']['family'], ['lyrics','images','motion'])
 
     def test_image_prefetch_excludes_unused_weight_variants(self):

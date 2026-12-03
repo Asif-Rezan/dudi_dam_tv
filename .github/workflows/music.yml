@@ -34,6 +34,8 @@ on:
         type: string
   schedule:
     - cron: '0 18 * * *' # 00:00 Asia/Dhaka (UTC+6)
+    - cron: '17,47 18 * * *' # Backup: 00:17 and 00:47 Asia/Dhaka
+    - cron: '17 19 * * *' # Final backup: 01:17 Asia/Dhaka
 env:
   VIDEO_DURATION_SECONDS: '240'
   REFERENCE_AUDIO_PATH: assets/reference/style-reference.mp3
@@ -44,7 +46,29 @@ concurrency:
   group: dudi-dam-tv-publish
   cancel-in-progress: false
 jobs:
+  daily-slot:
+    name: Claim daily generation slot without duplicates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      run: ${{ steps.guard.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: guard
+        uses: actions/github-script@v7
+        with:
+          retries: 3
+          script: |
+            const {main} = require(process.env.GITHUB_WORKSPACE + '/.github/scripts/daily-schedule-guard.cjs');
+            await main({github, context, core});
   models:
+    needs: ["daily-slot"]
+    if: ${{ needs.daily-slot.outputs.run == 'true' }}
     name: Prepare shared pinned model caches
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -66,7 +90,8 @@ jobs:
         with:
           family: ${{ matrix.family }}
   lyrics:
-    needs: models
+    needs: ["daily-slot", "models"]
+    if: ${{ needs.daily-slot.outputs.run == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     outputs:
@@ -151,7 +176,8 @@ jobs:
           path: output/
           retention-days: 7
   music:
-    needs: lyrics
+    needs: ["daily-slot", "lyrics"]
+    if: ${{ needs.daily-slot.outputs.run == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
@@ -226,7 +252,8 @@ jobs:
             output/*/worker-resources.txt
           retention-days: 7
   short_music:
-    needs: lyrics
+    needs: ["daily-slot", "lyrics"]
+    if: ${{ needs.daily-slot.outputs.run == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
@@ -306,7 +333,8 @@ jobs:
             output/*/short-audio/**/worker-resources.txt
           retention-days: 7
   images:
-    needs: lyrics
+    needs: ["daily-slot", "lyrics"]
+    if: ${{ needs.daily-slot.outputs.run == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
@@ -384,7 +412,8 @@ jobs:
             output/*/motion/**
           retention-days: 7
   short_images:
-    needs: lyrics
+    needs: ["daily-slot", "lyrics"]
+    if: ${{ needs.daily-slot.outputs.run == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
@@ -458,7 +487,8 @@ jobs:
             output/*/portrait/motion/**
           retention-days: 7
   publish:
-    needs: [lyrics, music, images]
+    needs: ["daily-slot", "lyrics", "music", "images"]
+    if: ${{ needs.daily-slot.outputs.run == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -516,8 +546,9 @@ jobs:
           path: output/*/*.json
           retention-days: 7
   shorts:
+    needs: ["daily-slot", "lyrics", "publish", "short_images", "short_music"]
+    if: ${{ needs.daily-slot.outputs.run == 'true' }}
     name: Create and publish the episode Short
-    needs: [lyrics, publish, short_images, short_music]
     uses: ./.github/workflows/shorts.yml
     with:
       prepared_portraits: true
@@ -526,9 +557,9 @@ jobs:
       run_id: ${{ needs.lyrics.outputs.run_id }}
     secrets: inherit
   cleanup:
+    needs: ["daily-slot", "lyrics", "publish"]
+    if: ${{ needs.daily-slot.outputs.run == 'true' && (always() && !cancelled() && needs.publish.result == 'success' && vars.PUBLISH_ENABLED == 'true') }}
     name: Clean published media from Drive
-    needs: [lyrics, publish]
-    if: ${{ always() && !cancelled() && needs.publish.result == 'success' && vars.PUBLISH_ENABLED == 'true' }}
     concurrency:
       group: dudi-drive-cleanup
       cancel-in-progress: false
