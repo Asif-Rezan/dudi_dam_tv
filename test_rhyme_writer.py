@@ -26,6 +26,19 @@ def fake_model(schema,prompt,seed,budget=2600):
                        'visual':f'Duckling and bunny wave beside a {WORDS[i]} flower bed'} for i in range(count)]}
 
 class WriterTests(unittest.TestCase):
+    def test_final_hook_repair_is_validated_and_retry_nonce_persists(self):
+        history=[{'hook':'trumpa trumpa trumpa toot'}];repair_seeds=[]
+        def model(schema,prompt,seed,budget=2600):
+            if set(schema['properties'])=={'chorus'}:
+                repair_seeds.append(seed)
+                hook='pippa pippa patter paws' if len(repair_seeds)==3 else 'trumpa trumpa trumpa toot'
+                return {'chorus':[hook,'clap your hands and wave hello',hook,'tap your toes and turn around']}
+            return fake_model(schema,prompt,seed,budget)
+        with tempfile.TemporaryDirectory() as tmp,patch('rhyme_writer.request_json',side_effect=model):
+            result=write_rhyme('2026-12-06','repair-final',120,history,Path(tmp)/'draft.json')
+        self.assertEqual(result['outline']['chorus'][0],'pippa pippa patter paws')
+        self.assertEqual(len(set(repair_seeds)),3)
+
     def test_original_ai_requests_and_checkpoint_resume(self):
         with tempfile.TemporaryDirectory() as tmp, patch('rhyme_writer.request_json',side_effect=fake_model) as model:
             path=Path(tmp)/'draft.json'

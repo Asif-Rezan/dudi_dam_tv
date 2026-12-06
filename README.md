@@ -335,3 +335,5 @@ all shards/retries agree. The explicit image override and denoise setting are
 unchanged. Built-in image generation was used. Exact source references, prompts,
 image dimensions and SHA-256 hashes are saved in
 `assets/thumbnail/generated-references.json`.
+
+Generation recovery (2026-12-06): Hook repair persists a monotonically increasing variation counter across resumptions, includes rejected hooks in feedback, and validates the final repair before exhaustion. An unvalidated hook is not checkpointed as an accepted outline.

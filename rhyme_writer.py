@@ -119,7 +119,7 @@ def write_rhyme(day, identity, seconds, history, draft_path=None, verse_count=No
     # If a complete candidate is too similar, rewrite it with another seed.
     for attempt in range(state.get('attempt',0),3):
         if not state.get('outline'):
-            state=dict(writer_version=VERSION,run_id=identity,duration=seconds,attempt=attempt,sections=[])
+            state=dict(writer_version=VERSION,run_id=identity,duration=seconds,attempt=attempt,sections=[],hook_repair_round=state.get('hook_repair_round',0))
             save()  # Preserve identity and retry state even if the first response fails.
             state['outline']=request_json(outline_schema,
                 f'Create a NEW {seconds//60}-minute nursery rhyme episode for Dudi Dam TV on {day}. '
@@ -137,19 +137,28 @@ def write_rhyme(day, identity, seconds, history, draft_path=None, verse_count=No
                 'line 2 a simple dance action, line 3 identical to line 1, line 4 a different dance action. '
                 'Bouncy trochaic rhythm with strong beats, easy to clap to. Never reuse another song\'s hook or these recent hooks: '+json.dumps(hooks)+'. '
                 'Do not repeat these recent titles or story premises: '+json.dumps(recent),base+attempt*100)
+            rejected_hooks=[]
             for fix in range(3):
                 reason=hook_reason(state['outline']['chorus'],history)
                 if not reason:
                     break
                 print(json.dumps({'phase':'repair episode hook','attempt':fix+1,'reason':reason}),flush=True)
+                rejected_hooks.append(state['outline']['chorus'][0])
+                repair_round=state.get('hook_repair_round',0)+1
+                state['hook_repair_round']=repair_round
+                pending_outline=state.pop('outline')
+                save()  # Never checkpoint an unvalidated chorus as an accepted outline.
+                state['outline']=pending_outline
                 state['outline']['chorus']=request_json(
                     {'type':'object','additionalProperties':False,'required':['chorus'],'properties':{'chorus':outline_schema['properties']['chorus']}},
                     'Rewrite only the 4-line dance chorus for this kids episode: '+json.dumps(state['outline'])+
                     f'. Problem to fix: {reason}. Rules: 3-8 words per line; line 1 a fun repeated sound phrase (some word repeated) '
                     'matching the cast; line 2 a dance action; line 3 exactly equal to line 1; line 4 a different dance action. '
-                    'No existing song hooks and none of: '+json.dumps(hooks+list(BORROWED_HOOKS)),
-                    base+attempt*100+fix+1)['chorus']
-            else:
+                    'No existing song hooks and none of: '+json.dumps(hooks+rejected_hooks+list(BORROWED_HOOKS))+f'. Creative variation {repair_round}: invent a different sound syllable and concrete action, rather than repeating the rejected phrase.',
+                    (base+attempt*100+repair_round*7919)%(2**31-3))['chorus']
+            reason=hook_reason(state['outline']['chorus'],history)
+            if reason:
+                state.pop('outline',None);save()
                 raise StoryGenerationError('Qwen episode hook repair exhausted',code='lyrics_hook_validation',retryable=True,
                     details={'reason':reason})
             save()
