@@ -89,7 +89,7 @@ source fallback, and bounded failure propagation.
 Reference: `Asif-Rezan/youtube-motivation-automation` at `44f8a3384a4e4e02d4f67e94929195cbe225c637` (successful run `42540767777`).
 
 - Updated video animation, 240-second default (180–300 allowed), original chorus-first lyrics, 130-BPM music, tagged verse/chorus synthesis and bounded inference-step validation.
-- Existing fixed upload titles/descriptions/tags, thumbnail reference selection, prompt recipe, resolution, denoise strength, image model, artwork and export remain intact for long videos and Shorts. Reference SEO packaging and thumbnail-to-opening replacement are deliberately excluded. New episode art is still generated normally.
+- Public metadata and thumbnail scenes now follow the episode-specific rules below; reference style, resolution, image model and export remain configured as before.
 - Existing audio-silence repair, rejected-part recovery, bounded Shorts retries, lyric checkpoint retries, worker limits, upload scheduling, destination account and private storage are retained. Original hook is recorded in lyric history to reject repeated episode hooks.
 - Use fresh run IDs; old ten-minute checkpoints do not match the new duration contract.
 
@@ -215,15 +215,15 @@ Portrait publication checkpoints use `shorts/RUN_ID/music-portrait-clip-START-DU
 
 For a local export, supply `output/RUN_ID/song.json`, `short-audio/clip-START-DURATION/song.wav` and `portrait/scene-NNN-source.png` for the selected range, then run `python shorts.py --run-id RUN_ID --start 0 --seconds 40`. Source/output hashes and a full video/audio decode validate the export before upload. `rhyme-short-*` artifacts contain the finished Short; `short-publication-*` contain publication checkpoints; `short-artwork-*` contain native portrait images and generation manifests.
 
-## Fixed public title, description and blank tags
+## Episode-specific public metadata and thumbnails
 
-All new YouTube uploads, including Shorts, use the exact owner-supplied title and description in `upload_metadata.json`. Tags are always `[]`. The description is sent verbatim: no automatic credit line, extra hashtags, or `#Shorts` suffix is added. The fixed title is 97 characters and the description is 3213 characters. Internal story titles/descriptions remain available for lyric planning, novelty checks, and source identification; they are not selected as public metadata. This avoids breaking saved storyboards or treating every song as a duplicate because the public title is shared.
+New uploads use the Qwen-written episode title and description saved in `song.json`. Public copy names the actual cast, adventure, actions and learning theme. Qwen also creates the tags from that episode's lyrics and story. The old repeated upload copy is archived in `docs/archive/fixed-upload-metadata.json` and is never read by the uploader.
 
-The previous metadata selection is commented out in `pipeline.publish` and `shorts.short_metadata`. To restore story-based metadata, restore the two commented assignment lines in `pipeline.publish` instead of the fixed metadata assignments; in `shorts.short_metadata`, restore the commented return block instead of `fixed_metadata()`. Keep the existing settings, upload checkpointing, disclosures, and verification intact. The original `kids_rhymes.upload_description` and `metadata_tags` helpers remain available.
+Before lyrics/media generation, normalized titles and reused/near-identical descriptions are checked against retained publication and lyrics history. Rejected episode copy gets a new bounded outline attempt. The lyrics reservation and publication history both retain descriptions, so Drive media cleanup does not erase this comparison history. Shared relevant genre tags are allowed across videos; unrelated tags and keyword stuffing are discouraged.
 
-This selection applies when starting a new upload. Existing uploaded/scheduled video IDs keep their checkpointed metadata, so resuming an upload does not silently change a live video's title or description. Updating existing YouTube videos requires a separate explicit metadata update. No existing video is edited by this code change.
+The thumbnail prompt selects a meaningful verse moment and uses that episode's AI-authored cast, action and setting. It no longer inserts a fixed five-child garden-party scene. Reference images guide rendering style; thumbnail generation keeps the saved episode identity, fresh content seed and the existing text-free export. Image generation can still vary, so exact visual fidelity is not guaranteed.
 
-Shorts title override: new Shorts use `shorts_title` in `upload_metadata.json`: `Dudi dudi dum dum 🍼😻#shorts #shortsfeed #dudidudidam`. Long videos retain the fixed `title`. Both formats keep the same fixed description and empty tags. The Shorts publisher explicitly selects the Shorts metadata variant before upload.
+Shorts reuse their source episode's generated metadata with a bounded `#Shorts` title suffix. Resuming an existing upload keeps its frozen metadata and video ID. This change does not edit previously published videos. Daily generation, publishing, disclosures and Drive cleanup continue through the existing workflow.
 
 ## Independent Shorts music
 
@@ -271,7 +271,7 @@ New generations use the same generation pipeline upgrades as
   Cleanup preserves media on metadata mismatches and reports API failures.
 
 Both long videos and Shorts receive the animation and music upgrades. The
-existing dedicated Drive folder, channel secrets, fixed public metadata,
+existing dedicated Drive folder, channel secrets, episode-specific public metadata,
 72-hour / 6 AM New York scheduling, and bounded package installer are retained.
 Use a new run ID on updated main; a retry of an old Actions run uses its old
 commit. Existing published videos are not modified. Full model inference is

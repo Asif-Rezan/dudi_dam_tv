@@ -63,11 +63,13 @@ def prepare(run_id, stage='all', check_history=False, vocal_gender='female'):
             raise ValueError('Saved lyrics use the old template writer; use a new run ID')
         lines = verse_lines(song)
         reason = novelty_reason(lines, history)
+        from upload_metadata import metadata_novelty_reason
+        reason = reason or metadata_novelty_reason(song, history)
         if reason or song_duplicate_reason(song, history):
             from pipeline import DuplicateSongError
             raise DuplicateSongError()
         if store:
-            entry = dict(run=run_id, title=song['title'], story_summary=song['story_summary'],
+            entry = dict(run=run_id, title=song['title'], description=song['description'], story_summary=song['story_summary'],
                 visual_identity=song.get('visual_identity', {}),
                 verse_lines=lines, hook=song.get('hook',''), hash=__import__('hashlib').sha256(song['lyrics'].encode()).hexdigest())
             lyric_history = [h for h in lyric_history if h.get('run') != run_id]

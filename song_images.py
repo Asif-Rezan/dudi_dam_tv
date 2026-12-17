@@ -56,6 +56,23 @@ def thumbnail_reference(identity=''):
                 reference_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), strength=strength)
 
 
+def episode_thumbnail_prompt(song):
+    """Compose a new hero moment from the AI-written episode, not a stock cast."""
+    cast=song.get('visual_identity',{}).get('characters','')
+    world=song.get('visual_identity',{}).get('world','')
+    verses=[scene for scene in song['scenes'] if scene.get('section')=='verse'] or song['scenes']
+    index=int(hashlib.sha256(song.get('lyrics','').encode()).hexdigest()[:8],16)%len(verses)
+    scene=verses[index]
+    action=scene.get('visual_action') or scene.get('lyric') or scene['prompt']
+    return ('Cute colorful 3D storybook cartoon, rounded nursery rhyme animation. '
+        +cast+' '+action+'. '+world+'. '+song.get('story_summary','')+'. '
+        'One clear expressive story moment, large joyful faces and one relevant story prop. '
+        'Keep the exact episode cast and its clothing, animal colors and setting. '
+        'Bright clean color contrast, uncluttered background, visible hands and feet. '
+        'Use the reference for rendering style only, not its cast or props. '
+        'No extra children, unrelated animals, writing, logos or photography.')
+
+
 def image_plan(song):
     from kids_rhymes import validate_storyboard
     validate_storyboard(song)
@@ -77,12 +94,7 @@ def image_plan(song):
                     ' Keep characters and lyric props visible, no borders or panels.')
                    for kind, prompt in entries]
     else:
-        entries.append(('thumbnail',
-            'Cute colorful 3D storybook cartoon, stylized animated children, rounded toy-like shapes. '
-            'Five happy toddlers dancing with baby animal friends, one large central child, '
-            'two friends on each side, joyful expressive faces, raised hands, colorful rompers. '
-            'Vibrant dreamy garden party, glowing festive lights, flowers, soft magical light. '
-            'Polished nursery rhyme thumbnail, no text, no photography. ' + song['scenes'][0]['prompt']))
+        entries.append(('thumbnail',episode_thumbnail_prompt(song)))
     plans = [dict(kind=kind, prompt=prompt, seed=int(hashlib.sha256((identity+kind).encode()).hexdigest()[:8],16),
         model=MODEL, revision=REVISION, width=int(os.getenv('CPU_IMAGE_WIDTH','576' if portrait else '1024')),
         height=int(os.getenv('CPU_IMAGE_HEIGHT','1024' if portrait else '576')), steps=int(os.getenv('CPU_IMAGE_STEPS','16')),
@@ -92,7 +104,7 @@ def image_plan(song):
         thumbnail.update(width=int(os.getenv('THUMBNAIL_IMAGE_WIDTH','1344')),
                          height=int(os.getenv('THUMBNAIL_IMAGE_HEIGHT','768')),
                          steps=int(os.getenv('THUMBNAIL_IMAGE_STEPS','20')),
-                         visual_style='dudi-reference-storybook-hd-v1', **thumbnail_reference(identity))
+                         visual_style='dudi-episode-storybook-hd-v2', **thumbnail_reference(identity))
         w,h,steps=thumbnail['width'],thumbnail['height'],thumbnail['steps']
         if (w%8 or h%8 or not 256<=w<=1536 or not 256<=h<=1536
                 or abs(w/h-16/9)>.1 or not 1<=steps<=50):

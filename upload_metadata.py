@@ -1,21 +1,22 @@
-"""Owner-supplied public metadata shared by long videos and Shorts."""
+"""Episode-specific AI metadata shared by long videos and Shorts."""
 import json
-from pathlib import Path
+import re
+from difflib import SequenceMatcher
 
-METADATA = Path(__file__).with_name('upload_metadata.json')
 
-
-def fixed_metadata(kind="video", song=None):
-    metadata = json.loads(METADATA.read_text())
+def episode_metadata(kind="video", song=None):
+    """Use the saved AI episode; never select the retired fixed upload copy."""
     if kind not in ('video', 'shorts'):
         raise ValueError('Unknown upload format')
-    if kind == 'shorts':
-        metadata['title'] = metadata['shorts_title']
-    metadata.pop('shorts_title', None)
+    if not song:
+        raise ValueError('Episode song is required for public metadata')
+    metadata = {key: song.get(key) for key in ('title', 'description')}
+    if kind == 'shorts' and isinstance(metadata['title'], str) and len(metadata['title']) <= 92 and not metadata['title'].endswith(' #Shorts'):
+        metadata['title'] += ' #Shorts'
     if not isinstance(metadata.get('title'), str) or not 1 <= len(metadata['title']) <= 100:
-        raise ValueError('Fixed upload title must contain 1-100 characters')
-    if not isinstance(metadata.get('description'), str) or len(metadata['description']) > 5000:
-        raise ValueError('Fixed upload description exceeds 5000 characters')
+        raise ValueError('Episode upload title must contain 1-100 characters')
+    if not isinstance(metadata.get('description'), str) or not metadata['description'].strip() or len(metadata['description']) > 5000:
+        raise ValueError('Episode upload description must contain 1-5000 characters')
     if song is not None:
         try:
             metadata['tags'] = song_tags(song)
@@ -23,6 +24,29 @@ def fixed_metadata(kind="video", song=None):
             ensure_ai_tags(song)
             metadata['tags'] = song_tags(song)
     return metadata
+
+
+fixed_metadata = episode_metadata  # Compatibility for older local tooling.
+
+
+def metadata_novelty_reason(song, history):
+    """Reject reused wording while allowing shared genre/search vocabulary."""
+    def clean(text):
+        return ' '.join(re.findall(r'[a-z0-9]+', str(text).casefold()))
+    title, description = (clean(song.get(key, '')) for key in ('title', 'description'))
+    for old in history:
+        previous = clean(old.get('title', ''))
+        if title and previous and (title == previous or
+                (len(title.split()) >= 4 and set(title.split()) == set(previous.split())) or
+                (min(len(title),len(previous)) >= 25 and
+                 SequenceMatcher(None,title,previous,autojunk=False).ratio() >= .94)):
+            return 'repeated_public_title'
+        previous = clean(old.get('description', ''))
+        if description and previous and (description == previous or
+                (min(len(description), len(previous)) >= 80 and
+                 SequenceMatcher(None, description, previous, autojunk=False).ratio() >= .9)):
+            return 'repeated_public_description'
+    return None
 
 
 def validate_tags(tags):

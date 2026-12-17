@@ -105,7 +105,7 @@ def write_rhyme(day, identity, seconds, history, draft_path=None, verse_count=No
         if verse_count:
             return min(12,verse_count-chapter*12)
         return min(12,(seconds-chapter*120+9)//10)
-    recent=[{'title':h.get('title',''),'story':h.get('story_summary',''),'visual_identity':h.get('visual_identity',{})} for h in history[-12:]]
+    recent=[{'title':h.get('title',''),'description':h.get('description',''),'story':h.get('story_summary',''),'visual_identity':h.get('visual_identity',{})} for h in history[-12:]]
     outline_schema={'type':'object','additionalProperties':False,'required':['title','story_summary','description','chapters','characters','visual_world'],
         'properties':{'characters':{'type':'string','minLength':20,'maxLength':320},
         'visual_world':{'type':'string','minLength':20,'maxLength':240},
@@ -129,7 +129,7 @@ def write_rhyme(day, identity, seconds, history, draft_path=None, verse_count=No
                 'characters must describe one or two cute baby animal protagonists plus two cute human toddler playmates, with names, species, pastel colors, distinctive animal features and the toddlers clothing, kept consistent throughout this episode. '
                 'visual_world must describe a natural dreamy outdoor setting: a flower meadow, blossom garden, forest, stream or soft cloud landscape, with lush plants, gentle natural light and a pastel palette. Never use a plain studio backdrop, stage or empty white room. Vary the cast and natural world from recent episodes. '
                 'Teach gentle movement, kindness, colors or nature through concrete playful actions. '
-                'English title must name the actual new adventure, not a run ID. Write a concise 2-3 sentence description, 40-65 words and under 600 characters, describing this particular story. '
+                'The public YouTube title must name this actual new adventure and a relevant kids song or nursery rhyme search phrase, not a run ID or a stock channel slogan. Write a fresh concise 2-3 sentence description, 40-65 words and under 600 characters, naming this episode animals, playful actions and actual learning theme. These words will be uploaded publicly, not replaced by a template. No keyword stuffing, repeated sentences or unrelated learning promises. '
                 'Avoid scary situations, danger, commercial brands, adult themes, requests to subscribe and copying existing songs. '
                 'chorus is this episode\'s OWN catchy dance hook, sung four times as often as any verse, so toddlers chant it after one listen. '
                 'Exactly 4 lines of 3-8 words: line 1 is a playful repeated nonsense or animal sound phrase that fits this cast and story '
@@ -163,6 +163,13 @@ def write_rhyme(day, identity, seconds, history, draft_path=None, verse_count=No
                     details={'reason':reason})
             save()
         outline=state['outline']
+        from upload_metadata import metadata_novelty_reason
+        packaging_reason=metadata_novelty_reason(outline,history)
+        if packaging_reason:
+            print(json.dumps({'phase':'rewrite repeated episode metadata','reason':packaging_reason,'attempt':attempt+1}),flush=True)
+            state=dict(writer_version=VERSION,run_id=identity,duration=seconds,attempt=attempt+1,sections=[])
+            save()
+            continue
         prior=[row['lyric'] for section in state['sections'] for row in section]
         for chapter in range(len(state['sections']),chapters):
             count=chapter_lines(chapter)

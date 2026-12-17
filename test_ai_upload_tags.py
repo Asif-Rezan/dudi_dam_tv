@@ -9,7 +9,7 @@ TAGS = ['baby turtle dance', 'garden colors', 'kids rhymes', 'animal song',
 class AiTagsTests(unittest.TestCase):
     def test_model_receives_actual_story_and_saved_tags_are_reused(self):
         song = {'title':'Turtle Finds Blue Flowers', 'story_summary':'A turtle explores a garden.',
-                'lyrics':'Little turtle finds blue flowers'}
+                'description':'A turtle explores a garden and discovers blue flowers.', 'lyrics':'Little turtle finds blue flowers'}
         with patch('rhyme_writer.request_json', return_value={'tags':TAGS}) as model:
             ensure_ai_tags(song)
             saved = copy.deepcopy(song)
@@ -24,7 +24,7 @@ class AiTagsTests(unittest.TestCase):
             self.assertEqual(model.call_count, 2)
 
     def test_blank_legacy_or_invalid_tags_cannot_silently_upload(self):
-        song = {'title':'Turtle', 'lyrics':'Turtle dances', 'tags':[]}
+        song = {'title':'Turtle', 'description':'A turtle dances in a colorful garden.', 'lyrics':'Turtle dances', 'tags':[]}
         with patch('rhyme_writer.request_json', return_value={'tags':TAGS}) as model:
             self.assertEqual(fixed_metadata('video', song)['tags'], TAGS)
             model.assert_called_once()

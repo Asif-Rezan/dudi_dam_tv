@@ -64,8 +64,10 @@ def song_duplicate_reason(song, history, run_id=None):
     entries = [entry for entry in history if run_id is None or entry.get('run') != run_id]
     if any(entry.get('hash') == digest for entry in entries):
         return 'lyrics'
-    if any(entry.get('title') == song['title'] for entry in entries):
-        return 'title'
+    from upload_metadata import metadata_novelty_reason
+    reason=metadata_novelty_reason(song,entries)
+    if reason:
+        return 'title' if reason=='repeated_public_title' else 'description'
     return None
 
 
@@ -160,11 +162,8 @@ def publish(client, root, song, state, save, upload_thumbnail=True, metadata_kin
             raise RuntimeError('Ambiguous upload; reconcile YouTube before retry to avoid duplicates')
         from upload_settings import load_settings, upload_body
         settings = load_settings()
-        from upload_metadata import fixed_metadata
-        metadata = fixed_metadata(metadata_kind, song)
-        # Previous AI/story-based upload metadata (restore both lines to revert):
-        # state['upload_description'] = upload_description(song)
-        # state['upload_body'] = upload_body(song, state['upload_description'], metadata_tags(song), settings)
+        from upload_metadata import episode_metadata
+        metadata = episode_metadata(metadata_kind, song)
         state['upload_description'] = metadata['description']
         state['upload_settings'] = settings
         state['upload_body'] = upload_body(metadata, metadata['description'], metadata['tags'], settings)
@@ -230,7 +229,7 @@ def run(run_id, defer_drive_cleanup=False):
         if state['phase'] == 'scheduled':
             publish(client, root, state['song'], state, save)
         if not any(h['run'] == run_id for h in history):
-            history.append({'run': run_id, 'title': state['song']['title'],
+            history.append({'run': run_id, 'title': state['song']['title'], 'description':state['song'].get('description',''),
                             'hash': state['hash'], 'video_id': state['video_id']})
             store.save('history.json', history)
         if not defer_drive_cleanup and state['phase'] == 'published':
@@ -289,7 +288,7 @@ def run(run_id, defer_drive_cleanup=False):
     print(json.dumps({'phase':'upload or verify YouTube video'}),flush=True)
     publish(client, root, song, state, save)
     if not any(h['run'] == run_id for h in history):
-        history.append({'run': run_id, 'title': song['title'], 'hash': state['hash'], 'video_id': state['video_id']})
+        history.append({'run': run_id, 'title': song['title'], 'description':song['description'], 'hash': state['hash'], 'video_id': state['video_id']})
         store.save('history.json', history)
     if not defer_drive_cleanup and state['phase'] == 'published':
         from cleanup_drive import cleanup
