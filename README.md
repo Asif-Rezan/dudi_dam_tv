@@ -337,3 +337,7 @@ image dimensions and SHA-256 hashes are saved in
 `assets/thumbnail/generated-references.json`.
 
 Generation recovery (2026-12-06): Hook repair persists a monotonically increasing variation counter across resumptions, includes rejected hooks in feedback, and validates the final repair before exhaustion. An unvalidated hook is not checkpointed as an accepted outline.
+
+### Bounded generation recovery
+
+Repeated public copy is repaired before verse generation while retaining the episode cast and outline. Hook recovery chooses among five AI-authored candidates using the unchanged novelty validator; failed hook recovery advances the saved outline attempt instead of repeating the same seed.

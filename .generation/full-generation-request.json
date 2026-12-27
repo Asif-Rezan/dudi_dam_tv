@@ -1,5 +1,7 @@
 {
-  "request": "dec14-validated-full-generation-2026-12-14T04:50:17.627381+00:00",
+  "request": "bounded-recovery-full-production-2026-12-27T07:29:10.754837+00:00",
   "timezone": "Asia/Dhaka",
-  "daily_time": "00:00"
+  "daily_time": "00:00",
+  "requested_at": "2026-12-27T07:29:10.754837+00:00",
+  "reason": "Owner requested fresh full generation after six-repository error audit and regression-tested recovery fixes"
 }

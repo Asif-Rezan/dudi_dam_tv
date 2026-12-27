@@ -86,6 +86,41 @@ def request_json(schema, prompt, seed, budget=2600):
                 'attempt':attempt+1,'error_code':error.code}),flush=True)
 
 
+
+def fresh_hook_candidates(outline,history,seed):
+    """Generate several independent original hooks, enforce repetition in code."""
+    text={'type':'string','pattern':LYRIC_WORD_PATTERN,'minLength':10,'maxLength':60}
+    fields={k:text for k in ('sound','action_a','action_b')}
+    item={'type':'object','properties':fields,'required':list(fields),'additionalProperties':False}
+    schema={'type':'object','properties':{'options':{'type':'array','items':item,'minItems':5,'maxItems':5}},'required':['options'],'additionalProperties':False}
+    forbidden=[h.get('hook','') for h in history[-30:]]+list(BORROWED_HOOKS)
+    response=request_json(schema,'Invent FIVE DIFFERENT original toddler dance hooks for the exact cast and adventure: '+json.dumps(outline)+
+        '. For each option, sound is a NEW pronounceable repeated sound phrase, 3–8 words with at least one word repeated. '
+        'action_a and action_b are DIFFERENT simple 3–8-word dance instructions. Do not repeat these rejected or published phrases: '+json.dumps(forbidden)+
+        '. Vary the sound syllables and verbs across all five options. Never quote an existing nursery rhyme. Creative choice '+str(seed),seed,1800)
+    for option in response['options']:
+        chorus=[option['sound'],option['action_a'],option['sound'],option['action_b']]
+        if hook_reason(chorus,history) is None:return chorus
+    raise StoryGenerationError('No distinct episode hook among five AI candidates',code='lyrics_hook_validation',retryable=True,details={'reason':'repeated_or_invalid_candidates'})
+
+
+def repair_episode_copy(outline,history,seed):
+    from upload_metadata import metadata_novelty_reason
+    feedback=[]
+    for attempt in range(3):
+        reason=metadata_novelty_reason(outline,history)
+        if reason is None:return True
+        fields={'title':{'type':'string','minLength':8,'maxLength':65},'description':{'type':'string','minLength':80,'maxLength':650}}
+        result=request_json({'type':'object','properties':fields,'required':list(fields),'additionalProperties':False},
+            'Rewrite ONLY this episode public title and description; keep its exact cast, adventure, actions and learning topic. '
+            'Use a specific fresh kids song/nursery rhyme title and 2–3 natural sentences naming the concrete adventure. '
+            'Do not reuse prior wording or a generic channel slogan. Episode: '+json.dumps(outline)+
+            '. Published copy to avoid: '+json.dumps([{'title':h.get('title',''),'description':h.get('description','')} for h in history[-30:]])+
+            '. Rejection: '+reason+'. Previous rejected copy: '+json.dumps(feedback)+f'. Repair {attempt+1}.',
+            (seed+attempt*1009)%(2**31-3),700)
+        outline.update(result);feedback.append(result)
+    return metadata_novelty_reason(outline,history) is None
+
 def write_rhyme(day, identity, seconds, history, draft_path=None, verse_count=None):
     path=Path(draft_path) if draft_path else None
     state=json.loads(path.read_text()) if path and path.exists() else {}
@@ -137,6 +172,9 @@ def write_rhyme(day, identity, seconds, history, draft_path=None, verse_count=No
                 'line 2 a simple dance action, line 3 identical to line 1, line 4 a different dance action. '
                 'Bouncy trochaic rhythm with strong beats, easy to clap to. Never reuse another song\'s hook or these recent hooks: '+json.dumps(hooks)+'. '
                 'Do not repeat these recent titles or story premises: '+json.dumps(recent),base+attempt*100)
+            if not repair_episode_copy(state['outline'],history,(base+attempt*10000)%(2**31-3)):
+                state=dict(writer_version=VERSION,run_id=identity,duration=seconds,attempt=attempt+1,sections=[])
+                save();continue
             rejected_hooks=[]
             for fix in range(3):
                 reason=hook_reason(state['outline']['chorus'],history)
@@ -158,9 +196,10 @@ def write_rhyme(day, identity, seconds, history, draft_path=None, verse_count=No
                     (base+attempt*100+repair_round*7919)%(2**31-3))['chorus']
             reason=hook_reason(state['outline']['chorus'],history)
             if reason:
-                state.pop('outline',None);save()
-                raise StoryGenerationError('Qwen episode hook repair exhausted',code='lyrics_hook_validation',retryable=True,
-                    details={'reason':reason})
+                try:state['outline']['chorus']=fresh_hook_candidates(state['outline'],history,(base+state.get('hook_repair_round',0)*7919)%(2**31-3))
+                except StoryGenerationError:
+                    state.pop('outline',None);state['attempt']=attempt+1;save()
+                    raise
             save()
         outline=state['outline']
         from upload_metadata import metadata_novelty_reason
